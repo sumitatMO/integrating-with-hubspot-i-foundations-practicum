@@ -26,3 +26,32 @@ ___
 - All work must be your own. During the grading process we will check the revision history. Submissions that do not meet this requirement will not be considered.
 - You must have at least two new routes in your index.js file and one new pug template for the homepage.
 - You must create a developer test account and link to it in your README.md file. Submissions that do not meet this requirement will not be considered.
+
+___
+## This app
+
+An Express + Pug app that reads and creates records of a custom object (properties `name`, `client`, `status`, associated with contacts) in a HubSpot developer test account, authenticated with a private app access token.
+
+### Routes
+
+| Route | What it does | Template |
+| --- | --- | --- |
+| `GET /` | Retrieves all records with their three properties and shows them in a table | `views/homepage.pug` |
+| `GET /update-cobj` | Shows the form for creating a new record | `views/updates.pug` |
+| `POST /update-cobj` | Creates the record in HubSpot, then redirects to `/` | — |
+
+### Private app scopes
+
+`crm.schemas.custom.read`, `crm.schemas.custom.write`, `crm.objects.custom.read`, `crm.objects.custom.write`
+
+### Run locally
+
+```bash
+npm install
+cp .env.example .env      # add your private app token to PRIVATE_APP_ACCESS
+npm run setup             # creates the custom object + 3 sample records, prints CUSTOM_OBJECT_TYPE and the list-view URL
+# put the printed CUSTOM_OBJECT_TYPE in .env (and the printed link at the top of this README)
+npm start                 # http://localhost:3000
+```
+
+The access token is read from `.env`, which is git-ignored and must never be committed.
