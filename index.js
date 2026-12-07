@@ -53,6 +53,25 @@ app.get('/update-cobj', (req, res) => {
 });
 
 // ROUTE 3 - Create a new custom object record from the form data, then go back to the homepage.
+app.post('/update-cobj', async (req, res) => {
+  const properties = {
+    name: (req.body.name || '').trim(),
+    client: (req.body.client || '').trim(),
+    status: (req.body.status || '').trim()
+  };
+
+  if (!properties.name) {
+    return res.status(400).send('Name is required. <a href="/update-cobj">Go back</a>');
+  }
+
+  try {
+    await hubspot.post(`/crm/v3/objects/${OBJECT_TYPE}`, { properties });
+    res.redirect('/');
+  } catch (error) {
+    console.error(error.response ? error.response.data : error.message);
+    res.status(500).send('Could not create the record in HubSpot. Check the server log.');
+  }
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Listening on http://localhost:${PORT}`));
