@@ -46,6 +46,11 @@ app.get('/', async (req, res) => {
 });
 
 // ROUTE 2 - Render the form used to create a new custom object record.
+app.get('/update-cobj', (req, res) => {
+  res.render('updates', {
+    title: 'Update Custom Object Form | Integrating With HubSpot I Practicum'
+  });
+});
 
 // ROUTE 3 - Create a new custom object record from the form data, then go back to the homepage.
 

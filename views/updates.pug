@@ -1,0 +1,21 @@
+extends layout
+
+block content
+  h1 Update Custom Object Form
+  p
+    a(href="/") Return to the homepage
+
+  form(method="POST" action="/update-cobj")
+    label(for="name") Name
+    input#name(type="text" name="name" required)
+
+    label(for="client") Client
+    input#client(type="text" name="client")
+
+    label(for="status") Status
+    select#status(name="status")
+      option(value="Planned") Planned
+      option(value="In progress") In progress
+      option(value="Completed") Completed
+
+    button(type="submit") Submit
