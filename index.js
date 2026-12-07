@@ -23,6 +23,27 @@ const hubspot = axios.create({
 });
 
 // ROUTE 1 - Homepage: retrieve custom object records and render them in a table.
+app.get('/', async (req, res) => {
+  try {
+    const records = [];
+    let after;
+    do {
+      const { data } = await hubspot.get(`/crm/v3/objects/${OBJECT_TYPE}`, {
+        params: { properties: PROPERTIES.join(','), limit: 100, after }
+      });
+      records.push(...data.results);
+      after = data.paging && data.paging.next ? data.paging.next.after : undefined;
+    } while (after);
+
+    res.render('homepage', {
+      title: 'Projects | Integrating With HubSpot I Practicum',
+      records
+    });
+  } catch (error) {
+    console.error(error.response ? error.response.data : error.message);
+    res.status(500).send('Could not load records from HubSpot. Check the server log.');
+  }
+});
 
 // ROUTE 2 - Render the form used to create a new custom object record.
 

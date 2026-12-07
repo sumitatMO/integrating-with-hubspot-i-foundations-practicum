@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  h1 Projects
+  p
+    a.button(href="/update-cobj") Add to this table
+
+  if records.length
+    table
+      thead
+        tr
+          th Name
+          th Client
+          th Status
+      tbody
+        each record in records
+          tr
+            td= record.properties.name
+            td= record.properties.client
+            td= record.properties.status
+  else
+    p No projects yet. Use the form to add one.
